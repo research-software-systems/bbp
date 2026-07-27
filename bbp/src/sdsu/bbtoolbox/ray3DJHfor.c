@@ -156,7 +156,7 @@ void raytracing_(hypo,grid,step,PS_flag)
 		X1, X2, lasti, index, ii, i, j, k, radius, 
 	        /* tfint, vfint, wfint, ofint, */
 	        wfint, ofint,
-		nxy, nyz, nxz, nxyz, nwall,
+		nxy, nyz, nxz, nxyz, nwall, n_time0,
 		/* counters for the position of the sides of current cube */
 		x1, x2, y1, y2, z1, z2,
 		/* flags set to 1 until a side has been reached */
@@ -294,7 +294,16 @@ void raytracing_(hypo,grid,step,PS_flag)
 
 	/* ALLOCATE MAIN AND ALTERNATE GRID FOR SLOWNESSES AND TIMES */
 	slow0 = (float *) malloc(4*nxyz);
-	time0 = (float *) malloc(4*nxyz*1.25);
+	/* nxyz*1.25 floats of slack for time0 (see the dummy-value loop below).
+	   nxyz is not always a multiple of 4, so nxyz*1.25 computed in floating
+	   point and truncated for malloc()'s size_t argument can allocate one
+	   float short of what the loop below (also nxyz*1.25, but compared as a
+	   double against an int i) actually iterates - a heap-buffer-overflow
+	   write on the last iteration. Compute the float count once, in integer
+	   arithmetic, rounded up, and use it for both the allocation and the loop
+	   bound so they can never disagree. */
+	n_time0 = nxyz + nxyz/4 + 1;
+	time0 = (float *) malloc(4*n_time0);
 	times = (float *) malloc(4*nxy);
 	
 	
@@ -325,7 +334,7 @@ void raytracing_(hypo,grid,step,PS_flag)
 	for(i=0;i<nxyz;i++) slow0[i] = h/slow0[i];
 
 	/* SET TIMES TO DUMMY VALUE ***** JAH ***** BUG IN VIDALE'S CODE */
-	for(i=0;i<nxyz*1.25;i++) time0[i] = 1.0e10;
+	for(i=0;i<n_time0;i++) time0[i] = 1.0e10;
 
 	if (srctype == 1) {			/*  VIDALE'S POINT SOURCE */
 
