@@ -574,28 +574,28 @@ void raytracing_(hypo,grid,step,PS_flag)
 			  if (try<guess) guess = try;
 			}
 			if(guess > 1.0e9){ 
-			  if(time0[index+1] < 1.e9 && X1<nx-1 && X2>y1+1 && X2<y2-1 )  {
+			  if ( X1<nx-1 && X2>y1+1 && X2<y2-1 && time0[index+1] < 1.e9 )  {
 			      try = fdhne(t0(X1,X2,z1+1),t0(X1+1,X2,z1+1),t0(X1+1,X2,z1),
 					  t0(X1+1,X2-1,z1+1),t0(X1+1,X2+1,z1+1),
 					  s0(X1,X2,z1),
 					  s0(X1,X2,z1+1),s0(X1+1,X2,z1+1),s0(X1+1,X2,z1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-1] < 1.e9 && X1>0 && X2>y1+1 && X2<y2-1 )  {
+			  if ( X1>0 && X2>y1+1 && X2<y2-1 && time0[index-1] < 1.e9 )  {
 			      try = fdhne(t0(X1,X2,z1+1),t0(X1-1,X2,z1+1),t0(X1-1,X2,z1),
 					  t0(X1-1,X2-1,z1+1),t0(X1-1,X2+1,z1+1),
 					  s0(X1,X2,z1),
 					  s0(X1,X2,z1+1),s0(X1-1,X2,z1+1),s0(X1-1,X2,z1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nx] < 1.e9 && X2<ny-1 && X1>x1+1 && X1<x2-1 )  {
+			  if ( X2<ny-1 && X1>x1+1 && X1<x2-1 && time0[index+nx] < 1.e9 )  {
 			      try = fdhne(t0(X1,X2,z1+1),t0(X1,X2+1,z1+1),t0(X1,X2+1,z1),
 					  t0(X1-1,X2+1,z1+1),t0(X1+1,X2+1,z1+1),
 					  s0(X1,X2,z1),
 					  s0(X1,X2,z1+1),s0(X1,X2+1,z1+1),s0(X1,X2+1,z1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nx] < 1.e9 && X2>0 && X1>x1+1 && X1<x2-1 )  {
+			  if ( X2>0 && X1>x1+1 && X1<x2-1 && time0[index-nx] < 1.e9 )  {
 			      try = fdhne(t0(X1,X2,z1+1),t0(X1,X2-1,z1+1),t0(X1,X2-1,z1),
 					  t0(X1-1,X2-1,z1+1),t0(X1+1,X2-1,z1+1),
 					  s0(X1,X2,z1),
@@ -603,25 +603,25 @@ void raytracing_(hypo,grid,step,PS_flag)
 			    if (try<guess)  guess = try;
 			  }
 		        } 
-			  if(time0[index+1] < 1.e9 && X1<nx-1 )  {
+			  if ( X1<nx-1 && time0[index+1] < 1.e9 )  {
 			    try = fdh2d(t0(X1,X2,z1+1),t0(X1+1,X2,z1+1),t0(X1+1,X2,z1),
 					  s0(X1,X2,z1),
 					  s0(X1,X2,z1+1),s0(X1+1,X2,z1+1),s0(X1+1,X2,z1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-1] < 1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-1] < 1.e9 )  {
 			    try = fdh2d(t0(X1,X2,z1+1),t0(X1-1,X2,z1+1),t0(X1-1,X2,z1),
 					  s0(X1,X2,z1),
 					  s0(X1,X2,z1+1),s0(X1-1,X2,z1+1),s0(X1-1,X2,z1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nx] < 1.e9 && X2<ny-1 )  {
+			  if ( X2<ny-1 && time0[index+nx] < 1.e9 )  {
 			    try = fdh2d(t0(X1,X2,z1+1),t0(X1,X2+1,z1+1),t0(X1,X2+1,z1),
 					  s0(X1,X2,z1),
 					  s0(X1,X2,z1+1),s0(X1,X2+1,z1+1),s0(X1,X2+1,z1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nx] < 1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nx] < 1.e9 )  {
 			    try = fdh2d(t0(X1,X2,z1+1),t0(X1,X2-1,z1+1),t0(X1,X2-1,z1),
 					  s0(X1,X2,z1),
 					  s0(X1,X2,z1+1),s0(X1,X2-1,z1+1),s0(X1,X2-1,z1) );
@@ -667,19 +667,19 @@ void raytracing_(hypo,grid,step,PS_flag)
 			} 
                           try = t0(X1,X2,z1+1) + .5*(s0(X1,X2,z1)+s0(X1,X2,z1+1));
 			  if (try<guess)  guess = try;
-                          if ( time0[index+1]<1.e9 && X1<nx-1 )  {
+                          if ( X1<nx-1 && time0[index+1]<1.e9 )  {
 			    try = t0(X1+1,X2,z1) + .5*(s0(X1,X2,z1)+s0(X1+1,X2,z1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-1]<1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-1]<1.e9 )  {
 			    try = t0(X1-1,X2,z1) + .5*(s0(X1,X2,z1)+s0(X1-1,X2,z1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index+nx]<1.e9 && X2<ny-1 )  {
+			  if ( X2<ny-1 && time0[index+nx]<1.e9 )  {
 			    try = t0(X1,X2+1,z1) + .5*(s0(X1,X2,z1)+s0(X1,X2+1,z1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-nx]<1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nx]<1.e9 )  {
 			    try = t0(X1,X2-1,z1) + .5*(s0(X1,X2,z1)+s0(X1,X2-1,z1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
@@ -753,28 +753,28 @@ void raytracing_(hypo,grid,step,PS_flag)
 			  if (try<guess) guess = try;
 			}
                         if(guess > 1.0e9){ 
-			  if(time0[index+1] < 1.e9 && X1<nx-1 && X2>y1+1 && X2<y2-1 )  {
+			  if ( X1<nx-1 && X2>y1+1 && X2<y2-1 && time0[index+1] < 1.e9 )  {
 			      try = fdhne(t0(X1,X2,z2-1),t0(X1+1,X2,z2-1),t0(X1+1,X2,z2),
 					  t0(X1+1,X2-1,z2-1),t0(X1+1,X2+1,z2-1),
 					  s0(X1,X2,z2),
 					  s0(X1,X2,z2-1),s0(X1+1,X2,z2-1),s0(X1+1,X2,z2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-1] < 1.e9 && X1>0 && X2>y1+1 && X2<y2-1 )  {
+			  if ( X1>0 && X2>y1+1 && X2<y2-1 && time0[index-1] < 1.e9 )  {
 			      try = fdhne(t0(X1,X2,z2-1),t0(X1-1,X2,z2-1),t0(X1-1,X2,z2),
 					  t0(X1-1,X2-1,z2-1),t0(X1-1,X2+1,z2-1),
 					  s0(X1,X2,z2),
 					  s0(X1,X2,z2-1),s0(X1-1,X2,z2-1),s0(X1-1,X2,z2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nx] < 1.e9 && X2<ny-1 && X1>x1+1 && X1<x2-1 )  {
+			  if ( X2<ny-1 && X1>x1+1 && X1<x2-1 && time0[index+nx] < 1.e9 )  {
 			      try = fdhne(t0(X1,X2,z2-1),t0(X1,X2+1,z2-1),t0(X1,X2+1,z2),
 					  t0(X1-1,X2+1,z2-1),t0(X1+1,X2+1,z2-1),
 					  s0(X1,X2,z2),
 					  s0(X1,X2,z2-1),s0(X1,X2+1,z2-1),s0(X1,X2+1,z2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nx] < 1.e9 && X2>0 && X1>x1+1 && X1<x2-1 )  {
+			  if ( X2>0 && X1>x1+1 && X1<x2-1 && time0[index-nx] < 1.e9 )  {
 			      try = fdhne(t0(X1,X2,z2-1),t0(X1,X2-1,z2-1),t0(X1,X2-1,z2),
 					  t0(X1-1,X2-1,z2-1),t0(X1+1,X2-1,z2-1),
 					  s0(X1,X2,z2),
@@ -782,25 +782,25 @@ void raytracing_(hypo,grid,step,PS_flag)
 			    if (try<guess)  guess = try;
 			  }
 		        }
-			  if(time0[index+1] < 1.e9 && X1<nx-1 )  {
+			  if ( X1<nx-1 && time0[index+1] < 1.e9 )  {
 			    try = fdh2d(t0(X1,X2,z2-1),t0(X1+1,X2,z2-1),t0(X1+1,X2,z2),
 					  s0(X1,X2,z2),
 					  s0(X1,X2,z2-1),s0(X1+1,X2,z2-1),s0(X1+1,X2,z2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-1] < 1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-1] < 1.e9 )  {
 			    try = fdh2d(t0(X1,X2,z2-1),t0(X1-1,X2,z2-1),t0(X1-1,X2,z2),
 					  s0(X1,X2,z2),
 					  s0(X1,X2,z2-1),s0(X1-1,X2,z2-1),s0(X1-1,X2,z2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nx] < 1.e9 && X2<ny-1 )  {
+			  if ( X2<ny-1 && time0[index+nx] < 1.e9 )  {
 			    try = fdh2d(t0(X1,X2,z2-1),t0(X1,X2+1,z2-1),t0(X1,X2+1,z2),
 					  s0(X1,X2,z2),
 					  s0(X1,X2,z2-1),s0(X1,X2+1,z2-1),s0(X1,X2+1,z2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nx] < 1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nx] < 1.e9 )  {
 			    try = fdh2d(t0(X1,X2,z2-1),t0(X1,X2-1,z2-1),t0(X1,X2-1,z2),
 					  s0(X1,X2,z2),
 					  s0(X1,X2,z2-1),s0(X1,X2-1,z2-1),s0(X1,X2-1,z2) );
@@ -846,19 +846,19 @@ void raytracing_(hypo,grid,step,PS_flag)
 			} 
 			  try = t0(X1,X2,z2-1) + .5*(s0(X1,X2,z2)+s0(X1,X2,z2-1));
 			  if (try<guess)  guess = try;
-                          if ( time0[index+1]<1.e9 && X1<nx-1 )  {
+                          if ( X1<nx-1 && time0[index+1]<1.e9 )  {
 			    try = t0(X1+1,X2,z2) + .5*(s0(X1,X2,z2)+s0(X1+1,X2,z2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-1]<1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-1]<1.e9 )  {
 			    try = t0(X1-1,X2,z2) + .5*(s0(X1,X2,z2)+s0(X1-1,X2,z2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index+nx]<1.e9 && X2<ny-1 )  {
+			  if ( X2<ny-1 && time0[index+nx]<1.e9 )  {
 			    try = t0(X1,X2+1,z2) + .5*(s0(X1,X2,z2)+s0(X1,X2+1,z2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-nx]<1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nx]<1.e9 )  {
 			    try = t0(X1,X2-1,z2) + .5*(s0(X1,X2,z2)+s0(X1,X2-1,z2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
@@ -932,28 +932,28 @@ void raytracing_(hypo,grid,step,PS_flag)
 			  if (try<guess) guess = try;
 			}
 			if(guess > 1.0e9){ 
-			  if(time0[index+1] < 1.e9 && X1<nx-1 && X2>z1+1 && X2<z2-1 )  {
+			  if ( X1<nx-1 && X2>z1+1 && X2<z2-1 && time0[index+1] < 1.e9 )  {
 			      try = fdhne(t0(X1,y1+1,X2),t0(X1+1,y1+1,X2),t0(X1+1,y1,X2),
 					  t0(X1+1,y1+1,X2-1),t0(X1+1,y1+1,X2+1),
 					  s0(X1,y1,X2),
 					  s0(X1,y1+1,X2),s0(X1+1,y1+1,X2),s0(X1+1,y1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-1] < 1.e9 && X1>0 && X2>z1+1 && X2<z2-1 )  {
+			  if ( X1>0 && X2>z1+1 && X2<z2-1 && time0[index-1] < 1.e9 )  {
 			      try = fdhne(t0(X1,y1+1,X2),t0(X1-1,y1+1,X2),t0(X1-1,y1,X2),
 					  t0(X1-1,y1+1,X2-1),t0(X1-1,y1+1,X2+1),
 					  s0(X1,y1,X2),
 					  s0(X1,y1+1,X2),s0(X1-1,y1+1,X2),s0(X1-1,y1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nxy] < 1.e9 && X2<nz-1 && X1>x1+1 && X1<x2-1 )  {
+			  if ( X2<nz-1 && X1>x1+1 && X1<x2-1 && time0[index+nxy] < 1.e9 )  {
 			      try = fdhne(t0(X1,y1+1,X2),t0(X1,y1+1,X2+1),t0(X1,y1,X2+1),
 					  t0(X1-1,y1+1,X2+1),t0(X1+1,y1+1,X2+1),
 					  s0(X1,y1,X2),
 					  s0(X1,y1+1,X2),s0(X1,y1+1,X2+1),s0(X1,y1,X2+1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nxy] < 1.e9 && X2>0 && X1>x1+1 && X1<x2-1 )  {
+			  if ( X2>0 && X1>x1+1 && X1<x2-1 && time0[index-nxy] < 1.e9 )  {
 			      try = fdhne(t0(X1,y1+1,X2),t0(X1,y1+1,X2-1),t0(X1,y1,X2-1),
 					  t0(X1-1,y1+1,X2-1),t0(X1+1,y1+1,X2-1),
 					  s0(X1,y1,X2),
@@ -961,25 +961,25 @@ void raytracing_(hypo,grid,step,PS_flag)
 			    if (try<guess)  guess = try;
 			  }
 		        } 
-			  if(time0[index+1] < 1.e9 && X1<nx-1 )  {
+			  if ( X1<nx-1 && time0[index+1] < 1.e9 )  {
 			    try = fdh2d(t0(X1,y1+1,X2),t0(X1+1,y1+1,X2),t0(X1+1,y1,X2),
 					  s0(X1,y1,X2),
 					  s0(X1,y1+1,X2),s0(X1+1,y1+1,X2),s0(X1+1,y1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-1] < 1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-1] < 1.e9 )  {
 			    try = fdh2d(t0(X1,y1+1,X2),t0(X1-1,y1+1,X2),t0(X1-1,y1,X2),
 					  s0(X1,y1,X2),
 					  s0(X1,y1+1,X2),s0(X1-1,y1+1,X2),s0(X1-1,y1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nxy] < 1.e9 && X2<nz-1 )  {
+			  if ( X2<nz-1 && time0[index+nxy] < 1.e9 )  {
 			    try = fdh2d(t0(X1,y1+1,X2),t0(X1,y1+1,X2+1),t0(X1,y1,X2+1),
 					  s0(X1,y1,X2),
 					  s0(X1,y1+1,X2),s0(X1,y1+1,X2+1),s0(X1,y1,X2+1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nxy] < 1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nxy] < 1.e9 )  {
 			    try = fdh2d(t0(X1,y1+1,X2),t0(X1,y1+1,X2-1),t0(X1,y1,X2-1),
 					  s0(X1,y1,X2),
 					  s0(X1,y1+1,X2),s0(X1,y1+1,X2-1),s0(X1,y1,X2-1) );
@@ -1025,19 +1025,19 @@ void raytracing_(hypo,grid,step,PS_flag)
 			} 
 			  try = t0(X1,y1+1,X2) + .5*(s0(X1,y1,X2)+s0(X1,y1+1,X2));
 			  if (try<guess)  guess = try;
-                          if ( time0[index+1]<1.e9 && X1<nx-1 )  {
+                          if ( X1<nx-1 && time0[index+1]<1.e9 )  {
 			    try = t0(X1+1,y1,X2) + .5*(s0(X1,y1,X2)+s0(X1+1,y1,X2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-1]<1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-1]<1.e9 )  {
 			    try = t0(X1-1,y1,X2) + .5*(s0(X1,y1,X2)+s0(X1-1,y1,X2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index+nxy]<1.e9 && X2<nz-1 )  {
+			  if ( X2<nz-1 && time0[index+nxy]<1.e9 )  {
 			    try = t0(X1,y1,X2+1) + .5*(s0(X1,y1,X2)+s0(X1,y1,X2+1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-nxy]<1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nxy]<1.e9 )  {
 			    try = t0(X1,y1,X2-1) + .5*(s0(X1,y1,X2)+s0(X1,y1,X2-1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
@@ -1111,28 +1111,28 @@ void raytracing_(hypo,grid,step,PS_flag)
 			  if (try<guess) guess = try;
 			}
 			if(guess > 1.0e9){ 
-			  if(time0[index+1] < 1.e9 && X1<nx-1 && X2>z1+1 && X2<z2-1 )  {
+			  if ( X1<nx-1 && X2>z1+1 && X2<z2-1 && time0[index+1] < 1.e9 )  {
 			      try = fdhne(t0(X1,y2-1,X2),t0(X1+1,y2-1,X2),t0(X1+1,y2,X2),
 					  t0(X1+1,y2-1,X2-1),t0(X1+1,y2-1,X2+1),
 					  s0(X1,y2,X2),
 					  s0(X1,y2-1,X2),s0(X1+1,y2-1,X2),s0(X1+1,y2,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-1] < 1.e9 && X1>0 && X2>z1+1 && X2<z2-1 )  {
+			  if ( X1>0 && X2>z1+1 && X2<z2-1 && time0[index-1] < 1.e9 )  {
 			      try = fdhne(t0(X1,y2-1,X2),t0(X1-1,y2-1,X2),t0(X1-1,y2,X2),
 					  t0(X1-1,y2-1,X2-1),t0(X1-1,y2-1,X2+1),
 					  s0(X1,y2,X2),
 					  s0(X1,y2-1,X2),s0(X1-1,y2-1,X2),s0(X1-1,y2,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nxy] < 1.e9 && X2<nz-1 && X1>x1+1 && X1<x2-1 )  {
+			  if ( X2<nz-1 && X1>x1+1 && X1<x2-1 && time0[index+nxy] < 1.e9 )  {
 			      try = fdhne(t0(X1,y2-1,X2),t0(X1,y2-1,X2+1),t0(X1,y2,X2+1),
 					  t0(X1-1,y2-1,X2+1),t0(X1+1,y2-1,X2+1),
 					  s0(X1,y2,X2),
 					  s0(X1,y2-1,X2),s0(X1,y2-1,X2+1),s0(X1,y2,X2+1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nxy] < 1.e9 && X2>0 && X1>x1+1 && X1<x2-1 )  {
+			  if ( X2>0 && X1>x1+1 && X1<x2-1 && time0[index-nxy] < 1.e9 )  {
 			      try = fdhne(t0(X1,y2-1,X2),t0(X1,y2-1,X2-1),t0(X1,y2,X2-1),
 					  t0(X1-1,y2-1,X2-1),t0(X1+1,y2-1,X2-1),
 					  s0(X1,y2,X2),
@@ -1140,25 +1140,25 @@ void raytracing_(hypo,grid,step,PS_flag)
 			    if (try<guess)  guess = try;
 			  }
 		        } 
-			  if(time0[index+1] < 1.e9 && X1<nx-1 )  {
+			  if ( X1<nx-1 && time0[index+1] < 1.e9 )  {
 			    try = fdh2d(t0(X1,y2-1,X2),t0(X1+1,y2-1,X2),t0(X1+1,y2,X2),
 					  s0(X1,y2,X2),
 					  s0(X1,y2-1,X2),s0(X1+1,y2-1,X2),s0(X1+1,y2,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-1] < 1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-1] < 1.e9 )  {
 			    try = fdh2d(t0(X1,y2-1,X2),t0(X1-1,y2-1,X2),t0(X1-1,y2,X2),
 					  s0(X1,y2,X2),
 					  s0(X1,y2-1,X2),s0(X1-1,y2-1,X2),s0(X1-1,y2,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nxy] < 1.e9 && X2<nz-1 )  {
+			  if ( X2<nz-1 && time0[index+nxy] < 1.e9 )  {
 			    try = fdh2d(t0(X1,y2-1,X2),t0(X1,y2-1,X2+1),t0(X1,y2,X2+1),
 					  s0(X1,y2,X2),
 					  s0(X1,y2-1,X2),s0(X1,y2-1,X2+1),s0(X1,y2,X2+1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nxy] < 1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nxy] < 1.e9 )  {
 			    try = fdh2d(t0(X1,y2-1,X2),t0(X1,y2-1,X2-1),t0(X1,y2,X2-1),
 					  s0(X1,y2,X2),
 					  s0(X1,y2-1,X2),s0(X1,y2-1,X2-1),s0(X1,y2,X2-1) );
@@ -1204,19 +1204,19 @@ void raytracing_(hypo,grid,step,PS_flag)
 			} 
 			  try = t0(X1,y2-1,X2) + .5*(s0(X1,y2,X2)+s0(X1,y2-1,X2));
 			  if (try<guess)  guess = try;
-                          if ( time0[index+1]<1.e9 && X1<nx-1 )  {
+                          if ( X1<nx-1 && time0[index+1]<1.e9 )  {
 			    try = t0(X1+1,y2,X2) + .5*(s0(X1,y2,X2)+s0(X1+1,y2,X2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-1]<1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-1]<1.e9 )  {
 			    try = t0(X1-1,y2,X2) + .5*(s0(X1,y2,X2)+s0(X1-1,y2,X2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index+nxy]<1.e9 && X2<nz-1 )  {
+			  if ( X2<nz-1 && time0[index+nxy]<1.e9 )  {
 			    try = t0(X1,y2,X2+1) + .5*(s0(X1,y2,X2)+s0(X1,y2,X2+1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-nxy]<1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nxy]<1.e9 )  {
 			    try = t0(X1,y2,X2-1) + .5*(s0(X1,y2,X2)+s0(X1,y2,X2-1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
@@ -1290,28 +1290,28 @@ void raytracing_(hypo,grid,step,PS_flag)
 			  if (try<guess) guess = try;
 			}
 			if(guess > 1.0e9){ 
-			  if(time0[index+nx] < 1.e9 && X1<ny-1 && X2>z1+1 && X2<z2-1 )  {
+			  if ( X1<ny-1 && X2>z1+1 && X2<z2-1 && time0[index+nx] < 1.e9 )  {
 			      try = fdhne(t0(x1+1,X1,X2),t0(x1+1,X1+1,X2),t0(x1,X1+1,X2),
 					  t0(x1+1,X1+1,X2-1),t0(x1+1,X1+1,X2+1),
 					  s0(x1,X1,X2),
 					  s0(x1+1,X1,X2),s0(x1+1,X1+1,X2),s0(x1,X1+1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nx] < 1.e9 && X1>0 && X2>z1+1 && X2<z2-1 )  {
+			  if ( X1>0 && X2>z1+1 && X2<z2-1 && time0[index-nx] < 1.e9 )  {
 			      try = fdhne(t0(x1+1,X1,X2),t0(x1+1,X1-1,X2),t0(x1,X1-1,X2),
 					  t0(x1+1,X1-1,X2-1),t0(x1+1,X1-1,X2+1),
 					  s0(x1,X1,X2),
 					  s0(x1+1,X1,X2),s0(x1+1,X1-1,X2),s0(x1,X1-1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nxy] < 1.e9 && X2<nz-1 && X1>y1+1 && X1<y2-1 )  {
+			  if ( X2<nz-1 && X1>y1+1 && X1<y2-1 && time0[index+nxy] < 1.e9 )  {
 			      try = fdhne(t0(x1+1,X1,X2),t0(x1+1,X1,X2+1),t0(x1,X1,X2+1),
 					  t0(x1+1,X1-1,X2+1),t0(x1+1,X1+1,X2+1),
 					  s0(x1,X1,X2),
 					  s0(x1+1,X1,X2),s0(x1+1,X1,X2+1),s0(x1,X1,X2+1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nxy] < 1.e9 && X2>0 && X1>y1+1 && X1<y2-1 )  {
+			  if ( X2>0 && X1>y1+1 && X1<y2-1 && time0[index-nxy] < 1.e9 )  {
 			      try = fdhne(t0(x1+1,X1,X2),t0(x1+1,X1,X2-1),t0(x1,X1,X2-1),
 					  t0(x1+1,X1-1,X2-1),t0(x1+1,X1+1,X2-1),
 					  s0(x1,X1,X2),
@@ -1319,25 +1319,25 @@ void raytracing_(hypo,grid,step,PS_flag)
 			    if (try<guess)  guess = try;
 			  }
 		        } 
-			  if(time0[index+nx] < 1.e9 && X1<ny-1 )  {
+			  if ( X1<ny-1 && time0[index+nx] < 1.e9 )  {
 			    try = fdh2d(t0(x1+1,X1,X2),t0(x1+1,X1+1,X2),t0(x1,X1+1,X2),
 					  s0(x1,X1,X2),
 					  s0(x1+1,X1,X2),s0(x1+1,X1+1,X2),s0(x1,X1+1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nx] < 1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-nx] < 1.e9 )  {
 			    try = fdh2d(t0(x1+1,X1,X2),t0(x1+1,X1-1,X2),t0(x1,X1-1,X2),
 					  s0(x1,X1,X2),
 					  s0(x1+1,X1,X2),s0(x1+1,X1-1,X2),s0(x1,X1-1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nxy] < 1.e9 && X2<nz-1 )  {
+			  if ( X2<nz-1 && time0[index+nxy] < 1.e9 )  {
 			    try = fdh2d(t0(x1+1,X1,X2),t0(x1+1,X1,X2+1),t0(x1,X1,X2+1),
 					  s0(x1,X1,X2),
 					  s0(x1+1,X1,X2),s0(x1+1,X1,X2+1),s0(x1,X1,X2+1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nxy] < 1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nxy] < 1.e9 )  {
 			    try = fdh2d(t0(x1+1,X1,X2),t0(x1+1,X1,X2-1),t0(x1,X1,X2-1),
 					  s0(x1,X1,X2),
 					  s0(x1+1,X1,X2),s0(x1+1,X1,X2-1),s0(x1,X1,X2-1) );
@@ -1383,19 +1383,19 @@ void raytracing_(hypo,grid,step,PS_flag)
 			} 
 			  try = t0(x1+1,X1,X2) + .5*(s0(x1,X1,X2)+s0(x1+1,X1,X2));
 			  if (try<guess)  guess = try;
-                          if ( time0[index+nx]<1.e9 && X1<ny-1 )  {
+                          if ( X1<ny-1 && time0[index+nx]<1.e9 )  {
 			    try = t0(x1,X1+1,X2) + .5*(s0(x1,X1,X2)+s0(x1,X1+1,X2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-nx]<1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-nx]<1.e9 )  {
 			    try = t0(x1,X1-1,X2) + .5*(s0(x1,X1,X2)+s0(x1,X1-1,X2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index+nxy]<1.e9 && X2<nz-1 )  {
+			  if ( X2<nz-1 && time0[index+nxy]<1.e9 )  {
 			    try = t0(x1,X1,X2+1) + .5*(s0(x1,X1,X2)+s0(x1,X1,X2+1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-nxy]<1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nxy]<1.e9 )  {
 			    try = t0(x1,X1,X2-1) + .5*(s0(x1,X1,X2)+s0(x1,X1,X2-1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
@@ -1469,28 +1469,28 @@ void raytracing_(hypo,grid,step,PS_flag)
 			  if (try<guess) guess = try;
 			}
 			if(guess > 1.0e9){ 
-			  if(time0[index+nx] < 1.e9 && X1<ny-1 && X2>z1+1 && X2<z2-1 )  {
+			  if ( X1<ny-1 && X2>z1+1 && X2<z2-1 && time0[index+nx] < 1.e9 )  {
 			      try = fdhne(t0(x2-1,X1,X2),t0(x2-1,X1+1,X2),t0(x2,X1+1,X2),
 					  t0(x2-1,X1+1,X2-1),t0(x2-1,X1+1,X2+1),
 					  s0(x2,X1,X2),
 					  s0(x2-1,X1,X2),s0(x2-1,X1+1,X2),s0(x2,X1+1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nx] < 1.e9 && X1>0 && X2>z1+1 && X2<z2-1 )  {
+			  if ( X1>0 && X2>z1+1 && X2<z2-1 && time0[index-nx] < 1.e9 )  {
 			      try = fdhne(t0(x2-1,X1,X2),t0(x2-1,X1-1,X2),t0(x2,X1-1,X2),
 					  t0(x2-1,X1-1,X2-1),t0(x2-1,X1-1,X2+1),
 					  s0(x2,X1,X2),
 					  s0(x2-1,X1,X2),s0(x2-1,X1-1,X2),s0(x2,X1-1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nxy] < 1.e9 && X2<nz-1 && X1>y1+1 && X1<y2-1 )  {
+			  if ( X2<nz-1 && X1>y1+1 && X1<y2-1 && time0[index+nxy] < 1.e9 )  {
 			      try = fdhne(t0(x2-1,X1,X2),t0(x2-1,X1,X2+1),t0(x2,X1,X2+1),
 					  t0(x2-1,X1-1,X2+1),t0(x2-1,X1+1,X2+1),
 					  s0(x2,X1,X2),
 					  s0(x2-1,X1,X2),s0(x2-1,X1,X2+1),s0(x2,X1,X2+1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nxy] < 1.e9 && X2>0 && X1>y1+1 && X1<y2-1 )  {
+			  if ( X2>0 && X1>y1+1 && X1<y2-1 && time0[index-nxy] < 1.e9 )  {
 			      try = fdhne(t0(x2-1,X1,X2),t0(x2-1,X1,X2-1),t0(x2,X1,X2-1),
 					  t0(x2-1,X1-1,X2-1),t0(x2-1,X1+1,X2-1),
 					  s0(x2,X1,X2),
@@ -1498,25 +1498,25 @@ void raytracing_(hypo,grid,step,PS_flag)
 			    if (try<guess)  guess = try;
 			  }
 		        } 
-			  if(time0[index+nx] < 1.e9 && X1<ny-1 )  {
+			  if ( X1<ny-1 && time0[index+nx] < 1.e9 )  {
 			    try = fdh2d(t0(x2-1,X1,X2),t0(x2-1,X1+1,X2),t0(x2,X1+1,X2),
 					  s0(x2,X1,X2),
 					  s0(x2-1,X1,X2),s0(x2-1,X1+1,X2),s0(x2,X1+1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nx] < 1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-nx] < 1.e9 )  {
 			    try = fdh2d(t0(x2-1,X1,X2),t0(x2-1,X1-1,X2),t0(x2,X1-1,X2),
 					  s0(x2,X1,X2),
 					  s0(x2-1,X1,X2),s0(x2-1,X1-1,X2),s0(x2,X1-1,X2) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index+nxy] < 1.e9 && X2<nz-1 )  {
+			  if ( X2<nz-1 && time0[index+nxy] < 1.e9 )  {
 			    try = fdh2d(t0(x2-1,X1,X2),t0(x2-1,X1,X2+1),t0(x2,X1,X2+1),
 					  s0(x2,X1,X2),
 					  s0(x2-1,X1,X2),s0(x2-1,X1,X2+1),s0(x2,X1,X2+1) );
 			    if (try<guess)  guess = try;
 			  }
-			  if(time0[index-nxy] < 1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nxy] < 1.e9 )  {
 			    try = fdh2d(t0(x2-1,X1,X2),t0(x2-1,X1,X2-1),t0(x2,X1,X2-1),
 					  s0(x2,X1,X2),
 					  s0(x2-1,X1,X2),s0(x2-1,X1,X2-1),s0(x2,X1,X2-1) );
@@ -1562,19 +1562,19 @@ void raytracing_(hypo,grid,step,PS_flag)
 			} 
 			  try = t0(x2-1,X1,X2) + .5*(s0(x2,X1,X2)+s0(x2-1,X1,X2));
 			  if (try<guess)  guess = try;
-                          if ( time0[index+nx]<1.e9 && X1<ny-1 )  {
+                          if ( X1<ny-1 && time0[index+nx]<1.e9 )  {
 			    try = t0(x2,X1+1,X2) + .5*(s0(x2,X1,X2)+s0(x2,X1+1,X2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-nx]<1.e9 && X1>0 )  {
+			  if ( X1>0 && time0[index-nx]<1.e9 )  {
 			    try = t0(x2,X1-1,X2) + .5*(s0(x2,X1,X2)+s0(x2,X1-1,X2));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index+nxy]<1.e9 && X2<nz-1 )  {
+			  if ( X2<nz-1 && time0[index+nxy]<1.e9 )  {
 			    try = t0(x2,X1,X2+1) + .5*(s0(x2,X1,X2)+s0(x2,X1,X2+1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
-			  if ( time0[index-nxy]<1.e9 && X2>0 )  {
+			  if ( X2>0 && time0[index-nxy]<1.e9 )  {
 			    try = t0(x2,X1,X2-1) + .5*(s0(x2,X1,X2)+s0(x2,X1,X2-1));
 			    if (try<guess)  {fhead=(guess-try)/slow0[index]; guess=try;}
 			  }
