@@ -27,7 +27,7 @@ char infilebuf[MAXFILES*256];
 char outfilebuf[MAXFILES*256];
 
 struct statdata shead1;
-char *infile[MAXFILES], *outfile[MAXFILES], *string, *readline(), filelist[256];
+char *infile[MAXFILES], *outfile[MAXFILES], *string, *readline(FILE *), filelist[256];
 char str[512];
 struct complex *q, *p;
 float *s1;
@@ -37,7 +37,7 @@ int nshft, inchar, outchar, nstat, nt6;
 int inbin = 0;
 int outbin = 0;
 
-FILE *fopfile(), *fmake_or_open(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fmake_or_open(), *fpr, *fpw;
 char outpath[256];
 
 if(ac == 1)
