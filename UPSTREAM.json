@@ -1,0 +1,12 @@
+{
+  "upstream_repo": "https://github.com/SCECcode/bbp.git",
+  "upstream_ref": "main",
+  "upstream_base_commit": "f15b5a76f59c62df623daf47b2a944e5e58b8622",
+  "changes": [
+    "BBP-RSS-1",
+    "BBP-RSS-2",
+    "BBP-RSS-3",
+    "BBP-RSS-4"
+  ],
+  "changes_doc": "CHANGES_FROM_UPSTREAM.md"
+}
