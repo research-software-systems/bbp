@@ -97,3 +97,7 @@ crash in `BBtoolbox.exe`. BBP-RSS-1 changes no default and is a build convenienc
 
 Give it the next id (`BBP-RSS-<n>`), add a row and a section above (problem, change,
 why we need it, test, upstream status), and update the last code change under *Base*.
+Then update `UPSTREAM.json` to match: its base commit and its `changes` list are what the
+bbpapi image build copies into `BUILD_PROVENANCE.json`, and what `/v1/catalog/versions`
+and each job's `engine.upstream` report. Drop an id from both files when SCEC releases the
+fix and we rebase onto it.
