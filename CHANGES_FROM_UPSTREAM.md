@@ -14,9 +14,9 @@ maintainer of this fork personally.
 | | |
 |---|---|
 | Upstream | `https://github.com/SCECcode/bbp`, branch `dev` |
-| Base commit (merge base) | `1e315f6118073c93423c49b7703b49a3f98dc1b0` (2026-06-23, "Small updates and typo fixed to work on Stampede3") |
-| Our branch | `dev`; last code change `f0d569a555b2266435794b011bd1063ed1d392dd`, the engine `source_commit` production reports (2026-12-16). Later commits touching only this file change no engine code |
-| Upstream checked | 2026-12-16: SCEC `dev` at `aaeb011` is 22 commits past the base |
+| Base commit (merge base) | `8358eaa` (SCEC `dev`, 2026-12-16, "Added Python 3.15 to test matrix, updated srf_downsampler to use double precision"), merged in by `7f33bb8` (groundmotion-api T285, D88: every SCEC fix first). Previous base `1e315f6118073c93423c49b7703b49a3f98dc1b0` (2026-06-23), the base of build `f0d569a` (version `dev-2026.07`) |
+| Our branch | `t285-scec-dev` (to become `dev` when version `dev-2026.12` ships); last code change `7f33bb8`, the merge. Version `dev-2026.07` is build `f0d569a` on base `1e315f6` |
+| Upstream checked | 2026-12-16: SCEC `dev` at `8358eaa`, 0 commits past the base. The 24 SCEC commits merged (GP 5.6.3 with new reference files, double-precision SRF downsampling, `eigh`, gcc 14/15, C23) fix nothing BBP-RSS-1 to 4 fix, so ours stay on top |
 
 ## Changes carried
 
