@@ -15,7 +15,7 @@ maintainer of this fork personally.
 |---|---|
 | Upstream | `https://github.com/SCECcode/bbp`, branch `main` (SCEC's 22.4 release line) |
 | Base commit | `f15b5a76f59c62df623daf47b2a944e5e58b8622` (2026-04-22, "Applied patched from dev branch to work with Python 3.10"): v22.4.0 plus SCEC's 10 later fixes (gcc 9+ makefiles, Python 3.10 patches, download URLs, Chuetsu md5) |
-| Our branch | `t285-scec-main` (groundmotion-api T285, D88), for version `22.4.0-scec-main`. Our four changes cherry-picked onto the base, the same code as on `dev` |
+| Our branch | `t285-scec-main` (groundmotion-api T285, D88), for version `22.4.0-2026.12`. Our four changes cherry-picked onto the base, the same code as on `dev` |
 | Why ours are here | D88 takes SCEC's code first and ours only where theirs fails us. On SCEC `main` (and on v22.4.0, the build production ran before), BBP's own unit test `test_bbtoolbox` crashes SDSU's `BBtoolbox.exe` with SIGSEGV (exit 139), tested 2026-12-16 under linux/amd64 (Ubuntu 22.04, gfortran 11). BBP-RSS-2 to 4 fix that crash; BBP-RSS-1 lets the build pass compiler flags |
 | Upstream checked | 2026-12-16: SCEC `main` at `f15b5a7`, 0 commits past the base |
 
