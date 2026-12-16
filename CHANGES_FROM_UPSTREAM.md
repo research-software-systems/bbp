@@ -1,0 +1,99 @@
+# Changes from upstream
+
+This repository, `research-software-systems/bbp`, is the SCEC Broadband Platform
+([SCECcode/bbp](https://github.com/SCECcode/bbp), BSD-3-Clause) with a small number of
+documented changes of ours on top. It is not a SCEC release. We use this build until
+SCEC releases equivalent fixes, then rebase onto that release and drop our copies.
+
+Each change below says what it fixes, why we need it, what it touches, how it was
+tested and where it stands upstream. Any pull request to SCEC is opened by the
+maintainer of this fork personally.
+
+## Base
+
+| | |
+|---|---|
+| Upstream | `https://github.com/SCECcode/bbp`, branch `dev` |
+| Base commit (merge base) | `1e315f6118073c93423c49b7703b49a3f98dc1b0` (2026-06-23, "Small updates and typo fixed to work on Stampede3") |
+| Our branch | `dev`; last code change `f0d569a555b2266435794b011bd1063ed1d392dd`, the engine `source_commit` production reports (2026-12-16). Later commits touching only this file change no engine code |
+| Upstream checked | 2026-12-16: SCEC `dev` at `aaeb011` is 22 commits past the base |
+
+## Changes carried
+
+| Id | Commit | Summary | Files | Upstream |
+|---|---|---|---|---|
+| BBP-RSS-1 | `b35667b` (merged by `10131b6`) | BBToolbox makefile honours `CFLAGS` / `FFLAGS` | `bbp/src/sdsu/bbtoolbox/makefile` | Not offered |
+| BBP-RSS-2 | `52cfe03` (merged by `f0d569a`) | `raytracing_`: bounds check before array access, 72 two-clause sites | `bbp/src/sdsu/bbtoolbox/ray3DJHfor.c` | Not offered |
+| BBP-RSS-3 | `0f74fca` (merged by `f0d569a`) | `raytracing_`: `time0` allocation and its init loop agree on the float count | `bbp/src/sdsu/bbtoolbox/ray3DJHfor.c` | Not offered |
+| BBP-RSS-4 | `8313a5e` (merged by `f0d569a`) | `raytracing_`: bounds check before array access, 48 three-clause diagonal sites | `bbp/src/sdsu/bbtoolbox/ray3DJHfor.c` | Not offered |
+
+BBP-RSS-2, 3 and 4 are needed together: with any one missing, `method=SDSU` jobs still
+crash in `BBtoolbox.exe`. BBP-RSS-1 changes no default and is a build convenience.
+
+### BBP-RSS-1: BBToolbox makefile honours CFLAGS / FFLAGS
+
+- **Problem.** `sdsu/bbtoolbox/makefile` hard-coded `-O0` in both the C and Fortran
+  recipes and never read `CFLAGS` or `FFLAGS`, so `make FFLAGS="-fsanitize=address ..."`
+  silently built an uninstrumented binary (it then failed to link with undefined
+  `__asan_*` symbols).
+- **Change.** `CFLAGS ?= -O0`, `FFLAGS ?= -O0`, used in place of the literal. The default
+  build is unchanged.
+- **Why we need it.** Building BBToolbox with AddressSanitizer is how BBP-RSS-3 and 4
+  were found.
+- **Test.** Default build compiles as before; an ASan build links and runs.
+
+### BBP-RSS-2: bounds check before array access (72 sites)
+
+- **Problem.** `ray3DJHfor.c` guarded its finite-difference stencils as
+  `if ( time0[index-nxy] < 1.e9 && X2>0 )`. `&&` evaluates left to right, so the array is
+  read before the bounds check meant to guard it. When the expanding front reaches a
+  model wall the index runs before the start of `time0`, and `BBtoolbox.exe` exits with
+  SIGSEGV (rc 139) after `Completed radius = 10`, ending every `method=SDSU` run.
+- **Change.** The 72 two-clause sites rewritten to test bounds first:
+  `if ( X2>0 && time0[index-nxy] < 1.e9 )`. Same terms, reordered.
+- **Test.** Compiles at `-O0` with identical warnings and object size. On its own it
+  does not fix SDSU (see BBP-RSS-3 and 4). Crash analysis: bbpapi
+  `docker/patches/README.md`.
+
+### BBP-RSS-3: time0 allocation and init loop agree
+
+- **Problem.** `time0 = malloc(4*nxyz*1.25)` and `for (i=0; i<nxyz*1.25; i++)` truncate a
+  fractional `nxyz*1.25` differently (for example `nxyz = 599886` gives 749857.5 floats),
+  so the loop's last iteration writes 4 bytes past the allocation. Confirmed with ASan on
+  a real SDSU job's inputs: heap-buffer-overflow WRITE of size 4.
+- **Change.** The float count is computed once in integer arithmetic, rounded up
+  (`nxyz + nxyz/4 + 1`), and used for both the allocation and the loop bound.
+- **Test.** ASan run on the same inputs reports no overflow at this loop.
+
+### BBP-RSS-4: bounds check before array access (48 more sites)
+
+- **Problem.** The same defect as BBP-RSS-2 at 48 three-clause diagonal stencils, for
+  example `if(time0[index-nx] < 1.e9 && time0[index+nxy-nx] < 1.e9 && time0[index+nxy] < 1.e9 && X2<nz-1 && X1>0)`,
+  which the first rewrite's pattern did not match. ASan: heap-buffer-overflow READ 232
+  bytes before `time0`, at what was line 1271.
+- **Change.** The two bounds terms moved to the front of each chain. Checked by script:
+  each site keeps the same five terms, and no `if(time0[...]` site remains.
+- **Test.** With BBP-RSS-2, 3 and 4 applied, SDSU scenario jobs at three geometries
+  (different stations, magnitudes and hypocentre-to-wall distances) run to completion
+  through bbpapi, where each failed before.
+
+## Accepted upstream
+
+| Commit | Summary | Status |
+|---|---|---|
+| `3b5a081` (2026-03-14) | Fix SDSU ray tracer buffer overflow (`timefile` / `velfile` allocations, missing `<stdlib.h>` / `<unistd.h>`) and modernize Python tests | In SCEC `dev` |
+
+## Notes for the next rebase
+
+- SCEC's `9966d79` and `b556e6a` (2026-12-04, C23 declarations) edit `ray3DJHfor.c`, the
+  file BBP-RSS-2, 3 and 4 change. Expect conflicts there; check each site still tests
+  bounds first after resolving.
+- There is no automated SDSU test in this fork or in bbpapi. A rebase is verified the
+  way BBP-RSS-4 was: an ASan build of BBToolbox, then SDSU jobs at several geometries.
+- bbpapi `docker/patches/*.patch` are the same four changes as patch files, kept for
+  review. The engine image is built from this branch, not by applying them.
+
+## Adding a change
+
+Give it the next id (`BBP-RSS-<n>`), add a row and a section above (problem, change,
+why we need it, test, upstream status), and update the last code change under *Base*.
