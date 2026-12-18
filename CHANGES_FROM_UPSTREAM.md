@@ -14,9 +14,15 @@ maintainer of this fork personally.
 | | |
 |---|---|
 | Upstream | `https://github.com/SCECcode/bbp`, branch `dev` |
-| Base commit (merge base) | `8358eaa` (SCEC `dev`, 2026-12-16, "Added Python 3.15 to test matrix, updated srf_downsampler to use double precision"), merged in by `7f33bb8` (groundmotion-api T285, D88: every SCEC fix first). Previous base `1e315f6118073c93423c49b7703b49a3f98dc1b0` (2026-06-23), the base of build `f0d569a` (version `dev-2026.07`) |
+| Base commit (merge base) | `8358eaa` (SCEC `dev`, 2026-12-16, "Added Python 3.15 to test matrix, updated srf_downsampler to use double precision"), merged in by `7f33bb8` (our policy: take every SCEC fix first). Previous base `1e315f6118073c93423c49b7703b49a3f98dc1b0` (2026-06-23), the base of build `f0d569a` (version `dev-2026.07`) |
 | Our branch | `t285-scec-dev` (to become `dev` when version `dev-2026.12` ships); last code change `7f33bb8`, the merge. Version `dev-2026.07` is build `f0d569a` on base `1e315f6` |
 | Upstream checked | 2026-12-16: SCEC `dev` at `8358eaa`, 0 commits past the base. The 24 SCEC commits merged (GP 5.6.3 with new reference files, double-precision SRF downsampling, `eigh`, gcc 14/15, C23) fix nothing BBP-RSS-1 to 4 fix, so ours stay on top |
+
+## How changes are referenced
+
+Each change of ours has an id in the table below (`BBP-RSS-n`). Commit messages and these
+notes cite only those ids and a plain reason; they do not refer to private trackers or
+repositories. (Commits before 2026-12-18 still carry such references; history is not rewritten.)
 
 ## Changes carried
 
