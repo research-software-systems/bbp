@@ -214,6 +214,7 @@ subroutine synthe(id_motion,st_x,st_y,ang_h1,ang_h2,ss_min,ss_max)
      rise = ps_rs(js)
      spm2=cft1
      if(id_sf_type == 8 ) spm2 = ps_p2(js)
+     if(id_sf_type == 8 .and. spm2 < 0.0 .and. spm2 > -1.0e-6) spm2 = 0.0
      if(id_sf_type == 6 ) spm2 = ps_p2(js)
      !write(*,*)'ID is: ',id_sf_type
      call source_fun(id_sf_type,ndur,npt,dt,moment,rise,spm2,fsour)
